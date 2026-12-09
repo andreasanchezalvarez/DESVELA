@@ -321,6 +321,44 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .scan{display:none}
 }
+
+/* Refinamiento de ritmo y contraste DESVELA */
+.sec{padding-block:clamp(52px,6.5vw,84px)}
+.shead{margin-bottom:clamp(28px,4vw,48px)}
+.hero{padding-block:clamp(32px,4.5vw,64px) clamp(40px,5vw,68px)}
+.hero .lead{margin-top:20px}
+.hero .cta{margin-top:26px}
+.nav a.btn,.nav a.btn:link,.nav a.btn:visited,.nav a.btn:hover,.nav a.btn:focus,.nav a.btn:active{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;text-decoration:none!important
+}
+.nav a.btn::after{display:none!important}
+@media(max-width:1020px){
+  .sec{padding-block:48px}
+  .shead{margin-bottom:30px}
+}
+@media(max-width:860px){
+  .hd .wrap{height:68px}
+  .nav{inset:calc(68px + env(safe-area-inset-top,0px)) 0 auto 0}
+  .nav a.btn,.nav a.btn:link,.nav a.btn:visited,.nav a.btn:hover,.nav a.btn:focus{
+    color:#fff!important;-webkit-text-fill-color:#fff!important;background:var(--ink)!important;border-radius:10px;padding:14px 18px;margin-top:14px
+  }
+  .nav a.btn::after{display:none!important}
+  .hero{padding-block:34px 42px}
+  .sec{padding-block:42px}
+  .shead{gap:16px;margin-bottom:26px}
+  .final{gap:20px}
+}
+@media(max-width:600px){
+  :root{--pad:20px}
+  .hero{padding-block:28px 34px}
+  .hero .lead{margin-top:16px}
+  .hero .cta{margin-top:20px;gap:10px}
+  .sec{padding-block:36px}
+  .shead{gap:12px;margin-bottom:22px}
+  .final{padding:26px 22px;gap:18px}
+  h2{font-size:clamp(1.8rem,8vw,2.4rem)}
+}
+
 </style>
 
 <!-- Vercel Web Analytics -->
