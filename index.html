@@ -320,6 +320,15 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
   .scan{display:none}
 }
 </style>
+
+<!-- Vercel Web Analytics -->
+<script>
+  window.va = window.va || function () {
+    (window.vaq = window.vaq || []).push(arguments);
+  };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 <body>
 
@@ -711,5 +720,58 @@ function upd(){
 }
 })();
 </script>
+
+<!-- DESVELA: medición mínima de conversión y profundidad -->
+<script>
+(function () {
+  function sendEvent(name, data) {
+    if (typeof window.va === "function") {
+      window.va("event", { name: name, data: data || {} });
+    }
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest('a[href*="calendly.com/andrea-desvelaintelligence/revenue-xray"]');
+    if (!link) return;
+
+    var section = link.closest("header, section, footer");
+    var placement = "other";
+    if (section && section.id === "contacto") placement = "contact";
+    else if (link.closest(".hd")) placement = "header";
+    else if (link.closest(".hero")) placement = "hero";
+
+    sendEvent("cta_click", { placement: placement });
+  });
+
+  var sent = { "50": false, "90": false };
+  var ticking = false;
+
+  function checkScroll() {
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) return;
+    var percent = Math.round((window.scrollY / maxScroll) * 100);
+
+    [50, 90].forEach(function (threshold) {
+      if (!sent[String(threshold)] && percent >= threshold) {
+        sent[String(threshold)] = true;
+        sendEvent("scroll_" + threshold, { threshold: threshold });
+      }
+    });
+  }
+
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      checkScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  window.addEventListener("resize", checkScroll, { passive: true });
+})();
+</script>
+
 </body>
 </html>
