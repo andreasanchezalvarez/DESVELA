@@ -67,7 +67,7 @@ p{margin:0}
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
 .logo img{height:38px;width:auto}
 .nav{display:flex;gap:30px;align-items:center}
-.nav a{text-decoration:none;font-size:.92rem;color:var(--ink2);position:relative;padding:6px 0}
+.nav a{text-decoration:none;font-size:.92rem;color:var(--ink2);position:relative;padding:6px 0}\n.nav a.btn{color:#fff}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav a:hover::after{transform:scaleX(1)}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center}
@@ -350,7 +350,7 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
       <p class="lead">Encontramos oportunidades de ingresos que tu empresa está dejando escapar y te ayudamos a convertirlas en resultados.</p>
       <div class="cta">
         <a class="btn" href="https://calendly.com/andrea-desvelaintelligence/revenue-xray" target="_blank" rel="noopener noreferrer">Hablemos de tu empresa <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-        <a class="btn ghost" href="#que-hacemos">Qué hacemos</a>
+        <a class="btn ghost" href="#impacto">Calcula tu potencial</a>
       </div>
       
     </div>
@@ -371,6 +371,38 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
     </div>
   </div>
 </section>
+<section class="sec" id="impacto" style="padding-top:0">
+  <div class="wrap calc">
+    <div>
+      <h2>Calcula cuánto podrías estar dejando escapar.</h2>
+      <p class="lead" style="margin-top:22px">Introduce algunos datos de tu empresa y obtén una estimación orientativa del ingreso que podrías estar dejando escapar.</p>
+      <p class="fine">Es una estimación inicial, no un resultado confirmado. El análisis real se realiza con los datos de tu empresa.</p>
+    </div>
+    <div class="card">
+      <form onsubmit="return false" aria-label="Calculadora orientativa de impacto">
+        <div class="fld"><label for="n1">Leads al mes <small>ejemplo</small></label><div class="row"><input type="range" id="r1" min="0" max="5000" step="10" value="300" aria-label="Leads al mes"><input type="number" id="n1" min="0" inputmode="numeric" value="300"></div></div>
+        <div class="fld"><label for="n2">% que no recibe un contacto efectivo <small>ejemplo</small></label><div class="row"><input type="range" id="r2" min="0" max="100" step="1" value="15" aria-label="Porcentaje sin contacto efectivo"><input type="number" id="n2" min="0" max="100" inputmode="numeric" value="15"></div></div>
+        <div class="fld"><label for="n3">% de conversión de los leads contactados <small>ejemplo</small></label><div class="row"><input type="range" id="r3" min="0" max="100" step="0.5" value="10" aria-label="Conversión de leads contactados"><input type="number" id="n3" min="0" max="100" step="0.5" inputmode="decimal" value="10"></div></div>
+        <div class="fld"><label for="n4">Valor medio por venta, en € <small>ejemplo</small></label><div class="row"><input type="range" id="r4" min="0" max="100000" step="100" value="2500" aria-label="Valor medio por venta"><input type="number" id="n4" min="0" inputmode="numeric" value="2500"></div></div>
+        <div class="fld"><label for="n5">% de ese ingreso que crees recuperable <small>ejemplo</small></label><div class="row"><input type="range" id="r5" min="0" max="100" step="1" value="25" aria-label="Porcentaje recuperable"><input type="number" id="n5" min="0" max="100" inputmode="numeric" value="25"></div></div>
+      </form>
+      <div class="out">
+        <span class="lbl">Impacto anual potencial, orientativo</span>
+        <output class="big num" id="res" for="n1 n2 n3 n4 n5">0 €</output>
+        <span class="mag" id="mag"></span>
+        <p class="formula" id="formula"></p>
+        <div class="bars">
+          <div class="bar"><span>Leads afectados al mes</span><span class="tr"><span class="fl" id="b1" style="width:0"></span></span><b class="num" id="v1">0</b></div>
+          <div class="bar"><span>Ventas no capturadas al mes</span><span class="tr"><span class="fl" id="b2" style="width:0"></span></span><b class="num" id="v2">0</b></div>
+          <div class="bar"><span>Ingreso no capturado al mes, sin aplicar % recuperable</span><span class="tr"><span class="fl" id="b3" style="width:0"></span></span><b class="num" id="v3">0 €</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+
 <section class="sec" id="contacto" style="padding-top:0">
   <div class="wrap">
     <div class="card final">
