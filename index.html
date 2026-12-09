@@ -70,6 +70,8 @@ p{margin:0}
 .nav a{text-decoration:none;font-size:.92rem;color:var(--ink2);position:relative;padding:6px 0}\n.nav a.btn{color:#fff}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav a:hover::after{transform:scaleX(1)}
+.nav a.btn,.nav a.btn:link,.nav a.btn:visited,.nav a.btn:hover,.nav a.btn:focus{color:#fff!important;-webkit-text-fill-color:#fff;opacity:1;text-decoration:none}
+.nav a.btn::after{display:none}
 .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center}
 .burger span{display:block;width:18px;height:1.5px;background:var(--ink);position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink)}
