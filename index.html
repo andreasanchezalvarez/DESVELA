@@ -359,6 +359,17 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
   h2{font-size:clamp(1.8rem,8vw,2.4rem)}
 }
 
+
+@media(max-width:600px){
+  .tip{font-size:.84rem;line-height:1.45}
+  .fld{gap:6px;margin-bottom:15px}
+  .row{grid-template-columns:minmax(0,1fr) 88px;gap:10px}
+  .row input[type="number"]{padding:10px 8px;font-size:.95rem}
+  .row input[type="range"]{min-width:0}
+  .card{padding:18px}
+  .out{margin-top:16px}
+}
+
 </style>
 
 <!-- Vercel Web Analytics -->
@@ -396,8 +407,8 @@ input[type=number]{font:inherit;font-variant-numeric:tabular-nums;width:100%;pad
     </div>
     <div class="stage" id="stage">
       <div class="badge"><i></i>Ejemplo ilustrativo, no son datos de un cliente</div>
-      <svg id="hero-svg" viewBox="0 0 640 620" role="group" aria-label="Seis capas de una empresa atravesadas por el flujo de ingresos. Pasa el cursor o pulsa una capa para ver un ejemplo de fuga."></svg>
-      <div class="tip" id="tip" aria-live="polite"><div><b>Seis capas, un mismo flujo.</b>Pasa el cursor por una capa para ver qué tipo de fuga puede esconder.</div></div>
+      <svg id="hero-svg" viewBox="0 0 640 620" role="group" aria-label="Seis capas de una empresa atravesadas por el flujo de ingresos. Toca una capa para ver un ejemplo de fuga."></svg>
+      <div class="tip" id="tip" aria-live="polite"><div><b>Seis capas, un mismo flujo.</b>Toca una capa para ver qué tipo de fuga puede esconder.</div></div>
     </div>
   </div>
 </section>
